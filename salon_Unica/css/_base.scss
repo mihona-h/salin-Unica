@@ -1,0 +1,56 @@
+@use 'variables' as *;  
+
+
+// reset.css ---------------------------------
+html, body, div, span, 
+h1, h2, h3, h4, h5, h6, p, 
+img, 
+dl, dt, dd, ol, ul, li,
+form, tr, th, td,
+footer, header, nav, section {
+    margin:0;
+    padding:0;
+    border:0;
+    font-size:100%;
+    vertical-align:baseline;
+    background:transparent;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+ul {
+    list-style:none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit; /* デザイン次第 */
+    display: block;
+}
+
+img {
+    display: block;
+}
+
+
+// base.css -------------------------------------
+
+body {
+    background-color: $background-color;
+    font-family: "Playfair Display", "Montserrat", sans-serif;
+    color: $font-color;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    line-height: 1.75;
+    font-weight: 300;
+}
+
+// フォントファイルを自分のサーバーに保存して使う場合
+@font-face {
+    font-family: "komorebi";
+    src: url('../fonts/komorebi-gothic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}

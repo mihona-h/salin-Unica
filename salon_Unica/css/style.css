@@ -1,0 +1,2366 @@
+@charset "UTF-8";
+html, body, div, span,
+h1, h2, h3, h4, h5, h6, p,
+img,
+dl, dt, dd, ol, ul, li,
+form, tr, th, td,
+footer, header, nav, section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit; /* デザイン次第 */
+  display: block;
+}
+
+img {
+  display: block;
+}
+
+body {
+  background-color: #F5F0E9;
+  font-family: "Playfair Display", "Montserrat", sans-serif;
+  color: #2E2F4F;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "komorebi";
+  src: url("../fonts/komorebi-gothic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+body {
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+body header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 80px;
+  background-color: #F5F0E9;
+}
+body header .header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  height: 100%;
+  background-color: #F5F0E9;
+}
+body header .header__inner .logo {
+  position: relative;
+  z-index: 50;
+  padding-top: 7px;
+  text-align: center;
+  font-family: "komorebi";
+  font-weight: 400;
+  font-size: 1.875rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+body header .header__inner .logo a span {
+  display: inline;
+  font-size: 0.695em;
+  letter-spacing: 0.1em;
+}
+body header .header__inner .hamburger {
+  position: fixed;
+  top: 0;
+  right: 25px;
+  z-index: 60;
+  width: 25px;
+  height: 25px;
+  margin: 27.5px 0;
+  cursor: pointer;
+  display: none;
+}
+body header .header__inner .hamburger span {
+  display: block;
+  height: 2px;
+  width: 25px;
+  background-color: #2E2F4F;
+  transition: transform 0.8s ease, opacity 0.8s ease, top 0.8s ease;
+}
+body header .header__inner .hamburger span:first-of-type {
+  position: absolute;
+  top: 15%;
+}
+body header .header__inner .hamburger span:nth-child(2) {
+  position: absolute;
+  top: 50%;
+}
+body header .header__inner .hamburger span:last-of-type {
+  position: absolute;
+  margin-top: 85%;
+}
+body header .header__inner .mask {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100vh;
+  background-image: url(../img/point_image.png);
+}
+body header .header__inner nav {
+  font-weight: 300;
+  letter-spacing: 0.45em;
+  line-height: 1.25;
+  z-index: 50;
+  height: 100%;
+  text-align: center;
+}
+body header .header__inner nav ul {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+body header .header__inner nav ul li {
+  padding-left: 20px;
+}
+body header .header__inner nav ul li a {
+  position: relative;
+}
+body header .header__inner nav ul li a .nav-list__ruby {
+  font-size: 0.715em;
+  letter-spacing: 0;
+}
+body header .header__inner nav ul li a img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+body header .header__inner nav ul li a:hover img {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+body header .header__inner nav ul .nav__item--responsive {
+  display: none;
+}
+body main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  overflow: visible;
+}
+body main .main__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 0;
+  position: relative;
+  display: flex;
+  padding: 80px 0;
+  overflow: visible;
+}
+body main .main__inner .main__content {
+  width: 95%;
+}
+body main .main__inner .main__content #mainvisual {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 120px);
+  margin-top: 20px;
+  margin-bottom: 100px;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame::after {
+  position: absolute;
+  content: "";
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 2px solid #BFA46F;
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.3), inset -4px -4px 10px rgba(0, 0, 0, 0.3);
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 0;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text {
+  position: absolute;
+  top: 21.6%;
+  left: 9.25%;
+  font-family: Playfair Display;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text .mainvisual__text-bold {
+  position: relative;
+  z-index: 4;
+  display: inline-block;
+  margin-bottom: 40px;
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text .mainvisual__text-bold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0.2;
+  z-index: -1;
+  border-radius: 3px;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text .mainvisual__text-right {
+  position: relative;
+  z-index: 1;
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text .mainvisual__text-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0.2;
+  z-index: -1;
+  border-radius: 3px;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .circle {
+  position: absolute;
+  z-index: 10;
+  width: 20%;
+  padding-top: 20%;
+  border: 1.5px solid #BFA46F;
+  border-radius: 50%;
+  background-color: #F5F0E9;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3), -4px -4px 10px rgba(0, 0, 0, 0.3);
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .top-left {
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .top-right {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .bottom-left {
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 50%);
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .bottom-right {
+  bottom: 0;
+  right: 0;
+  transform: translate(50%, 50%);
+  padding: 0;
+}
+body main .main__inner .main__content #mainvisual .mainvisual__inner .bottom-right .circle-text {
+  width: 100%;
+  height: 100%;
+  font-size: 9px;
+  letter-spacing: 5px;
+  animation: rotateText 20s linear infinite reverse;
+}
+@keyframes rotateText {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+body main .main__inner .main__content #philosophy .philosophy__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 0;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner h2 {
+  margin-left: 36px;
+  margin-bottom: 50px;
+  font-family: "Montserrat";
+  font-size: 1.313rem;
+  font-weight: normal;
+  letter-spacing: 0.235em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title {
+  position: relative;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title::before {
+  position: absolute;
+  content: "";
+  top: 3px;
+  left: -16px;
+  height: 65px;
+  width: 1.5px;
+  background-color: #2E2F4F;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title__desc {
+  position: relative;
+  display: block;
+  font-size: 1rem;
+  line-height: 1px;
+  letter-spacing: 0.11em;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title__desc::before {
+  position: absolute;
+  content: "";
+  top: 22.5px;
+  left: -34.5px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #2E2F4F;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title__desc::after {
+  position: absolute;
+  content: "";
+  top: 14px;
+  left: -25px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #D8A7B1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items {
+  width: 100%;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp {
+  display: flex;
+  width: 100%;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__text,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text {
+  position: relative;
+  z-index: 20;
+  width: 600px;
+  padding-left: 42px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__text .vertical,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text .vertical {
+  position: relative;
+  top: 220px;
+  left: -43px;
+  display: inline-block;
+  transform: rotate(-90deg);
+  transform-origin: left top;
+  padding-top: 3px;
+  font-family: komorebi;
+  letter-spacing: 0.09em;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__text .vertical::after,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text .vertical::after {
+  position: absolute;
+  content: "";
+  top: 23px;
+  left: 0px;
+  height: 1.5px;
+  width: 185px;
+  background-color: #2E2F4F;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__text .text-number,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text .text-number {
+  padding-bottom: 32px;
+  font-family: "komorebi";
+  font-size: 2.625rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__text h3,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text h3 {
+  padding-bottom: 27px;
+  font-size: 1.313rem;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.25);
+  letter-spacing: 0.05em;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__text p,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text p {
+  letter-spacing: 0.105em;
+  line-height: 1.5;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__text,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__text {
+  margin-top: 68px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__text,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__text {
+  top: 0;
+  left: 4px;
+  margin-top: 388px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__text,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__text {
+  margin-top: 210px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__photo,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__photo {
+  width: 100%;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__photo .photo__flame,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__photo .photo__flame {
+  position: absolute;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__photo .photo__flame img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__photo .photo__flame img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__photo .photo__flame::before,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__photo .photo__flame::before {
+  content: "";
+  top: 0%;
+  left: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.3);
+  position: absolute;
+  z-index: 3;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .philosophy__photo .photo__flame::after,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__photo .photo__flame::after {
+  content: "";
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 2px solid #BFA46F;
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.3), inset -4px -4px 10px rgba(0, 0, 0, 0.3);
+  position: absolute;
+  z-index: 5;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__photo,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo {
+  position: relative;
+  top: 0;
+  left: 1%;
+  width: 50%;
+  height: 370px;
+  aspect-ratio: 910/370;
+  margin-top: 65px;
+  display: grid;
+  grid-template-columns: repeat(91, 1fr);
+  grid-template-rows: repeat(32, 1fr);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__photo .flower-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo .flower-img {
+  position: relative;
+  z-index: 10;
+  grid-area: 1/1/20/42;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__photo .salon-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo .salon-img {
+  position: relative;
+  top: 0;
+  left: 30%;
+  grid-area: 4/10/33/92;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__photo .point-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo .point-img {
+  position: relative;
+  top: 0%;
+  left: -105%;
+  grid-area: 17/1/24/22;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__photo .point-img img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo .point-img img {
+  width: 100%;
+  object-fit: cover;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__photo,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__photo {
+  position: relative;
+  top: 0;
+  left: -8%;
+  max-width: 50%;
+  height: 470px;
+  aspect-ratio: 760/470;
+  margin-top: 117px;
+  display: grid;
+  grid-template-columns: repeat(76, 1fr);
+  grid-template-rows: repeat(47, 1fr);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__photo .point-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__photo .point-img {
+  grid-area: 17/12/35/40;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__photo .point-img img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__photo .point-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__photo .hand-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__photo .hand-img {
+  position: relative;
+  top: 0;
+  left: 22%;
+  height: 100%;
+  grid-area: 1/6/28/77;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__photo .tree-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__photo .tree-img {
+  position: relative;
+  top: 0;
+  left: -45%;
+  height: 100%;
+  grid-area: 27/1/48/30;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__photo,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo {
+  position: relative;
+  top: 20px;
+  left: 0;
+  max-width: 50%;
+  height: 400px;
+  aspect-ratio: 850/400;
+  display: grid;
+  grid-template-columns: repeat(85, 1fr);
+  grid-template-rows: repeat(40, 1fr);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__photo .procedure-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo .procedure-img {
+  position: relative;
+  top: 0;
+  left: 30%;
+  z-index: 15;
+  height: 100%;
+  grid-area: 6/17/41/86;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__photo .tool-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo .tool-img {
+  position: relative;
+  top: 0;
+  left: -52%;
+  z-index: 10;
+  grid-area: 1/1/16/53;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__photo .tool-img img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo .tool-img img {
+  object-position: 100% 0;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__photo .point-img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo .point-img {
+  position: relative;
+  top: 0;
+  left: -27%;
+  grid-area: 15/20/38/55;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__photo .point-img img,
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo .point-img img {
+  width: 100%;
+  object-fit: cover;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp {
+  display: none;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .kids__item {
+  flex-direction: row-reverse;
+  margin-bottom: 115px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner {
+  display: flex;
+  justify-content: flex-end;
+  text-align: right;
+  margin-top: 394px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text {
+  padding-right: 64px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text .owner__title {
+  font-size: 1.01rem;
+  letter-spacing: 0.08em;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text .owner__name {
+  position: relative;
+  padding-bottom: 20.5px;
+  font-size: 1.05rem;
+  letter-spacing: 0.095em;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text .owner__name::after {
+  position: absolute;
+  content: "";
+  top: 33px;
+  right: 0px;
+  height: 1px;
+  width: 389px;
+  background-color: #2E2F4F;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text .owner__text-padding {
+  position: relative;
+  top: 0;
+  right: 0;
+  padding-bottom: 20px;
+  line-height: 1.4;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text .owner__text-padding strong {
+  font-size: 1.05rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text .owner__text-padding strong .highlight {
+  font-size: 1.138rem;
+  letter-spacing: 0.25em;
+  text-shadow: 2px 0px 1px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp {
+  display: none;
+  padding-right: 20px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__title {
+  font-size: 11px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__name {
+  position: relative;
+  padding-bottom: 20.5px;
+  font-size: 12px;
+  letter-spacing: 0.095em;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__name::after {
+  position: absolute;
+  content: "";
+  top: 33px;
+  right: 0px;
+  height: 1px;
+  width: 260px;
+  background-color: #2E2F4F;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__text-padding {
+  position: relative;
+  top: 0;
+  right: 0;
+  padding-bottom: 20px;
+  line-height: 1.4;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__text-padding strong {
+  font-size: 1.05rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__text-padding strong .highlight {
+  font-size: 1.138rem;
+  letter-spacing: 0.25em;
+  text-shadow: 2px 0px 1px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__photo {
+  max-width: 303px;
+  max-height: 353px;
+  aspect-ratio: 303/353;
+  padding-right: 50px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__photo .photo__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__photo .photo__frame::before {
+  content: "";
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 2px solid #BFA46F;
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.3), inset -4px -4px 10px rgba(0, 0, 0, 0.3);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  border-top-left-radius: 80px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__photo .photo__frame .main-img {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-top-left-radius: 80px;
+}
+body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__photo .point-img {
+  position: relative;
+  z-index: 1;
+  top: -87%;
+  right: 16%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-top-left-radius: 80px;
+}
+body main .main__inner .main__content #gallery {
+  overflow: visible;
+}
+body main .main__inner .main__content #gallery .gallery__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 0;
+  margin-top: 125px;
+  margin-bottom: 77px;
+  overflow: visible;
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 {
+  margin-left: 36px;
+  margin-bottom: 50px;
+  font-family: "Montserrat";
+  font-size: 1.313rem;
+  font-weight: normal;
+  letter-spacing: 0.235em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 .section-title {
+  position: relative;
+  letter-spacing: 0.17em;
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 .section-title::before {
+  position: absolute;
+  content: "";
+  top: 3px;
+  left: -16px;
+  height: 65px;
+  width: 1.5px;
+  background-color: #2E2F4F;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 .section-title__desc {
+  position: relative;
+  display: block;
+  font-size: 1rem;
+  line-height: 1px;
+  letter-spacing: 0.11em;
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 .section-title__desc::before {
+  position: absolute;
+  content: "";
+  top: 22.5px;
+  left: -34.5px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #2E2F4F;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 .section-title__desc::after {
+  position: absolute;
+  content: "";
+  top: 14px;
+  left: -25px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #D8A7B1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 a {
+  position: relative;
+  top: -35px;
+  left: 200px;
+  width: 50px;
+}
+body main .main__inner .main__content #gallery .gallery__inner h2 a img {
+  width: 100%;
+  filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.25));
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items {
+  position: relative;
+  margin-top: 150px;
+  overflow: visible !important;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list {
+  overflow: visible !important;
+  width: auto;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track {
+  overflow: visible !important;
+  width: auto;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide {
+  position: relative;
+  width: 330px;
+  height: 250px;
+  overflow: visible !important;
+  opacity: 1 !important;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide .slide__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 15px;
+  transition: transform 0.6s ease;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide .slide__inner .background_img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.5s ease;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide .slide__inner .background_img .bg {
+  width: 220px;
+  height: 220px;
+  transform: rotate(180deg);
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide .slide__inner .background_img p {
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide .slide__inner .main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 220px;
+  border: 2px solid #BFA46F;
+  border-radius: 77% 75% 86% 68%/68% 82% 62% 79%;
+  transition: transform 0.5s ease;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide.active .slide__inner {
+  transform: scale(1.05);
+  z-index: 10;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide.active .slide__inner .background_img {
+  transform: translate(-75%, -50%);
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide.active .slide__inner .main {
+  transform: translate(-25%, -50%);
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-list .slick-track .slide.inactive .slid__inner {
+  transform: scale(1);
+  z-index: 1;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-dots {
+  bottom: auto;
+  position: absolute;
+  top: -80px;
+  left: -30px;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-dots li {
+  margin: 0 45px;
+  text-align: center;
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-dots li button::before {
+  content: "";
+  width: 80px;
+  height: 5px;
+  background-color: #D8A7B1;
+  border-radius: 4px;
+  opacity: 0.3;
+  box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.3);
+}
+body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-dots li.slick-active button::before {
+  opacity: 1;
+}
+body main .main__inner .main__content #gallery .gallery__inner .btn__wrapper {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  padding: 0 20px;
+}
+body main .main__inner .main__content #gallery .gallery__inner .btn__wrapper .btn {
+  position: relative;
+  top: -20px;
+  display: inline-block;
+  border: 1px solid #D8A7B1;
+  border-radius: 50px;
+  margin-top: 20px;
+  padding: 0px 20px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  vertical-align: top;
+  display: none;
+}
+body main .main__inner .main__content #gallery .gallery__inner .btn__wrapper .btn span {
+  position: relative;
+  top: 0px;
+  padding-right: 10px;
+  font-size: 1.3rem;
+}
+body main .main__inner .main__content #menu .menu__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 0;
+  padding-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+}
+body main .main__inner .main__content #menu .menu__inner .menu__text-right h2 {
+  margin-left: 36px;
+  margin-bottom: 50px;
+  font-family: "Montserrat";
+  font-size: 1.313rem;
+  font-weight: normal;
+  letter-spacing: 0.235em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  width: 200px;
+}
+body main .main__inner .main__content #menu .menu__inner .menu__text-right h2 .section-title {
+  position: relative;
+  letter-spacing: 0.17em;
+}
+body main .main__inner .main__content #menu .menu__inner .menu__text-right h2 .section-title::before {
+  position: absolute;
+  content: "";
+  top: 3px;
+  left: -16px;
+  height: 65px;
+  width: 1.5px;
+  background-color: #2E2F4F;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #menu .menu__inner .menu__text-right h2 .section-title__desc {
+  position: relative;
+  display: block;
+  font-size: 1rem;
+  line-height: 1px;
+  letter-spacing: 0.11em;
+}
+body main .main__inner .main__content #menu .menu__inner .menu__text-right h2 .section-title__desc::before {
+  position: absolute;
+  content: "";
+  top: 22.5px;
+  left: -34.5px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #2E2F4F;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #menu .menu__inner .menu__text-right h2 .section-title__desc::after {
+  position: absolute;
+  content: "";
+  top: 14px;
+  left: -25px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #D8A7B1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #menu .menu__inner .menu__text-right p {
+  padding-left: 20px;
+  font-size: 10px;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion {
+  width: 60%;
+  padding: 5px 50px 0;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details {
+  position: relative;
+  width: 100%;
+  margin-bottom: 26px;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details summary {
+  display: block;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details summary .summary-flex {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 60px;
+  border: 3px solid rgb(252, 229, 206);
+  border-radius: 50px;
+  background: transparent;
+  transition: background 0.5s ease;
+  padding: 5px 15px;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details summary .summary-flex .title-text {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 3.7%;
+  transform: translateY(-50%);
+  font-family: "komorebi";
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details summary .summary-flex .arrow {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  right: 3%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details summary .summary-flex .arrow:hover {
+  transform: translateY(-50%) scale(1.2); /*  拡大 */
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details .accordion__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-top: -60px;
+  width: 100%;
+  border: 3px solid rgb(252, 229, 206);
+  border-radius: 29px;
+  padding: 70px 3% 10px;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details .accordion__content .accordion__text {
+  position: relative;
+  z-index: 5;
+  line-height: 3em;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details .accordion__content .accordion__text .accordion__bold {
+  font-weight: bold;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details .accordion__content .accordion__menu {
+  width: 43%;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details .accordion__content .accordion__price,
+body main .main__inner .main__content #menu .menu__inner .accordion details .accordion__content .accordion__time {
+  width: 23%;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details[open] summary .summary-flex {
+  background: linear-gradient(241deg, rgba(252, 229, 206, 0.5) 10%, rgba(252, 229, 198, 0.5) 27%, rgba(251, 230, 196, 0.51) 63%, rgba(250, 231, 191, 0.5) 90%);
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details[open] summary .summary-flex .arrow {
+  transform: rotate(180deg) translateY(50%);
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details[open] .accordion__content {
+  animation: fadeIn 0.5s ease;
+}
+body main .main__inner .main__content #menu .menu__inner .accordion details[open] .accordion__content .accordion__menu,
+body main .main__inner .main__content #menu .menu__inner .accordion details[open] .accordion__content .accordion__time,
+body main .main__inner .main__content #menu .menu__inner .accordion details[open] .accordion__content .accordion__price {
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0; /* 透明 */
+    transform: translateY(-10px); /* 上から表示 */
+    border-color: transparent;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    border-color: rgb(252, 229, 206);
+  }
+}
+body main .main__inner .main__content #salon-info .salon-info__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 0;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner h2 {
+  margin-left: 36px;
+  margin-bottom: 50px;
+  font-family: "Montserrat";
+  font-size: 1.313rem;
+  font-weight: normal;
+  letter-spacing: 0.235em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #salon-info .salon-info__inner h2 .section-title {
+  position: relative;
+  letter-spacing: 0.17em;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner h2 .section-title::before {
+  position: absolute;
+  content: "";
+  top: 3px;
+  left: -16px;
+  height: 65px;
+  width: 1.5px;
+  background-color: #2E2F4F;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #salon-info .salon-info__inner h2 .section-title__desc {
+  position: relative;
+  display: block;
+  font-size: 1rem;
+  line-height: 1px;
+  letter-spacing: 0.11em;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner h2 .section-title__desc::before {
+  position: absolute;
+  content: "";
+  top: 22.5px;
+  left: -34.5px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #2E2F4F;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #salon-info .salon-info__inner h2 .section-title__desc::after {
+  position: absolute;
+  content: "";
+  top: 14px;
+  left: -25px;
+  height: 1.5px;
+  width: 180px;
+  background-color: #D8A7B1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 20px 20px 25px;
+  margin-top: 60px;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-left {
+  width: 35%;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-left .italic-text {
+  font-style: italic;
+  font-size: 0.7rem;
+  font-weight: 500;
+  margin: 8px 5px 40px;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-left p span {
+  position: relative;
+  top: 5px;
+  display: inline-block;
+  width: 50px;
+  height: 20px;
+  background-color: #333;
+  opacity: 0.1;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-left .start_booking_package {
+  width: 250px;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right {
+  width: 55%;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right #customMap {
+  width: 100%;
+  height: 250px;
+  margin-bottom: 40px;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right p {
+  font-weight: 500;
+  border-bottom: 1px solid #BFA46F;
+  padding-top: 2%;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right dl {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right dl dt {
+  width: 30%;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right dl dd {
+  width: 60%;
+}
+body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right dl .text-sp {
+  display: none;
+}
+body main .main__inner .scroll-wrapper-relative {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 25;
+  width: 5%;
+  height: 99%;
+  padding-right: 5%;
+}
+body main .main__inner .scroll-wrapper-relative #scroll-bar-wrapper {
+  position: sticky;
+  top: 100px;
+  height: 78vh;
+  margin-top: calc(100vh - 35px);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+}
+body main .main__inner .scroll-wrapper-relative #scroll-bar-wrapper #scroll-bar {
+  position: relative;
+  right: 0;
+  width: 1px;
+  height: 70vh;
+  background: #2E2F4F;
+  border-radius: 3px;
+}
+body main .main__inner .scroll-wrapper-relative #scissor-icon {
+  position: absolute;
+  z-index: 50;
+  top: -6%;
+  transform: translateX(-50%);
+  width: 45px;
+  height: 50px;
+}
+body main .main__inner .scroll-wrapper-relative #scissor-icon img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+body main .main__inner .scroll-wrapper-relative #bottom-button {
+  position: absolute;
+  bottom: 0;
+  width: 35px;
+  height: 40px;
+  cursor: pointer;
+  opacity: 0;
+}
+body main .main__inner .scroll-wrapper-relative #bottom-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: fit;
+  opacity: 0;
+}
+body main .main__inner .scroll-wrapper-relative #bottom-button p {
+  padding-left: 3px;
+  opacity: 0;
+}
+body main .main__inner aside {
+  position: fixed;
+  right: 20px;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  width: 30px;
+  height: calc(100vh - 200px);
+  margin-top: 20px;
+}
+body main .main__inner aside .reservation__button,
+body main .main__inner aside .contact__button {
+  position: relative;
+  top: 0;
+  left: 35px;
+  width: 226px;
+  height: 40px;
+  cursor: pointer;
+}
+body main .main__inner aside .reservation__button .button__inner,
+body main .main__inner aside .contact__button .button__inner {
+  transform: rotate(90deg);
+  transform-origin: left bottom;
+}
+body main .main__inner aside .reservation__button .button__inner a,
+body main .main__inner aside .contact__button .button__inner a {
+  position: absolute;
+  inset: 0;
+  width: 226px;
+}
+body main .main__inner aside .reservation__button .button__inner a .liquidglass,
+body main .main__inner aside .contact__button .button__inner a .liquidglass {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+body main .main__inner aside .reservation__button .button__inner a .liquidglass__hover,
+body main .main__inner aside .contact__button .button__inner a .liquidglass__hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+body main .main__inner aside .reservation__button .button__inner a:hover .liquidglass,
+body main .main__inner aside .contact__button .button__inner a:hover .liquidglass {
+  opacity: 0;
+}
+body main .main__inner aside .reservation__button .button__inner a:hover .liquidglass__hover,
+body main .main__inner aside .contact__button .button__inner a:hover .liquidglass__hover {
+  opacity: 1;
+}
+body main .main__inner aside .reservation__button .button__inner p,
+body main .main__inner aside .contact__button .button__inner p {
+  position: absolute;
+  inset: 0;
+  width: 226px;
+  text-align: center;
+  pointer-events: none;
+}
+body main .main__inner aside .contact__button {
+  bottom: 0;
+  transform: translateY(-450%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+body main .main__inner aside .contact__button.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+body main .main__inner .liquidGlass-wrapper {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0px;
+  z-index: 100;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass-effect {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  backdrop-filter: blur(3px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+  isolation: isolate;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass-tint {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5), inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5);
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text {
+  position: relative;
+  z-index: 3;
+  padding: 10px 20px 10px;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .reservation__button,
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .contact__button {
+  width: 40%;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .reservation__button .button__inner,
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .contact__button .button__inner {
+  position: relative;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .reservation__button .button__inner a img,
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .contact__button .button__inner a img {
+  width: 100%;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .reservation__button .button__inner a .liquidglass__hover,
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .contact__button .button__inner a .liquidglass__hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .reservation__button .button__inner a .liquidglass__hover:hover,
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .contact__button .button__inner a .liquidglass__hover:hover {
+  opacity: 1;
+}
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .reservation__button .button__inner p,
+body main .main__inner .liquidGlass-wrapper .liquidGlass__text .liquidGlass-button .contact__button .button__inner p {
+  position: relative;
+  top: -18px;
+  left: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 0;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  height: 20px;
+  padding: 5px 20px;
+  font-size: 0.7rem;
+}
+
+/* 初期状態：透明で下に少し下げる */
+.fade-up {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  /* スクロールで表示されるとき */
+}
+.fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(100px); /* 右から */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fade-opacity {
+  opacity: 0;
+  transition: opacity 1.5s ease-in;
+}
+.fade-opacity.active {
+  opacity: 1;
+}
+
+.form-page main #contact {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  margin-top: 80px;
+  font-family: "Montserrat";
+}
+.form-page main #contact .form__inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  font-size: 0.7rem;
+  z-index: 80;
+}
+.form-page main #contact .form__inner .form__frame {
+  max-width: 600px;
+}
+.form-page main #contact .form__inner .form__frame img {
+  width: 100%;
+  height: 550px;
+}
+.form-page main #contact .form__inner .form__frame a {
+  transition: all 0.5s ease;
+}
+.form-page main #contact .form__inner .form__frame a:hover {
+  font-weight: bold;
+}
+.form-page main #contact .form__inner .form__frame .reservation__index-label {
+  width: 45%;
+  height: 41px;
+  text-align: center;
+  line-height: 41px;
+  position: absolute;
+  top: 0;
+  left: 20px;
+}
+.form-page main #contact .form__inner .form__frame .index-label-bold {
+  font-weight: bold;
+}
+.form-page main #contact .form__inner .form__frame .contact__index-label {
+  width: 45%;
+  height: 41px;
+  text-align: center;
+  line-height: 41px;
+  position: absolute;
+  top: 0;
+  right: 20px;
+}
+.form-page main #contact .form__inner .cf7-wrapper {
+  position: absolute;
+  top: 33px;
+  left: 0;
+  width: 100%;
+  padding: 40px;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 {
+  width: 100%;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form {
+  font-size: 10px;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__personal .input__box {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__personal .input__box p {
+  width: 100%;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__personal .input__box p label {
+  padding: 0 0 8px 10px;
+  font-weight: 400;
+  padding-left: 0;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__personal .input__box p span .form__input {
+  width: 45%;
+  height: 20px;
+  background-color: #fff;
+  border: 1px solid #BFA46F;
+  border-radius: 8px;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25), inset -1px -1px 3px rgba(0, 0, 0, 0.25);
+  padding: 0 10px;
+  margin-bottom: 16px;
+  font-family: "Montserrat";
+  color: #2E2F4F;
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__personal .input__box p .wpcf7-not-valid-tip {
+  position: absolute;
+  top: -22px;
+  left: 150px;
+  width: 100%;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__notes {
+  margin-bottom: 16px;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__notes label {
+  padding-bottom: 8px;
+  margin-top: 30px;
+  font-weight: 400;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__notes textarea {
+  width: 45%;
+  height: 20px;
+  background-color: #fff;
+  border: 1px solid #BFA46F;
+  border-radius: 8px;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25), inset -1px -1px 3px rgba(0, 0, 0, 0.25);
+  padding: 0 10px;
+  margin-bottom: 16px;
+  font-family: "Montserrat";
+  color: #2E2F4F;
+  font-size: 0.7rem;
+  opacity: 0.5;
+  width: 97%;
+  height: 75px;
+  padding: 5px 10px;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__notes .wpcf7-not-valid-tip {
+  position: absolute;
+  top: -97px;
+  left: 150px;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper {
+  position: relative;
+  padding-right: 18px;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p {
+  text-align: right;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p .submit_btn {
+  position: relative;
+  background-color: transparent;
+  border: none;
+  color: #2E2F4F;
+  font-size: 0.7rem;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p .submit_btn .liquidglass {
+  transition: opacity 0.5s ease;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p .submit_btn .liquidglass_hover {
+  position: absolute;
+  top: 15px;
+  left: 8px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p .submit_btn:hover .liquidglass {
+  opacity: 0;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p .submit_btn:hover .liquidglass_hover {
+  opacity: 1;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper .btn-text {
+  position: absolute;
+  top: 18px;
+  left: -40px;
+  width: 100%;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  pointer-events: none;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form p .wpcf7-submit {
+  display: none;
+}
+.form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .wpcf7-response-output {
+  position: relative;
+  top: -75px;
+  padding-right: 20px;
+  text-align: right;
+  border: none;
+}
+.form-page main #reservation {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  margin-top: 80px;
+  font-family: "Montserrat";
+}
+.form-page main #reservation .form__inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  font-size: 0.7rem;
+}
+.form-page main #reservation .form__inner .form__frame {
+  max-width: 600px;
+  max-height: 520px;
+}
+.form-page main #reservation .form__inner .form__frame img {
+  width: 100%;
+  height: 520px;
+}
+.form-page main #reservation .form__inner .form__frame .reservation__frame {
+  display: none;
+}
+.form-page main #reservation .form__inner .form__frame a {
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__frame a:hover {
+  font-weight: bold;
+}
+.form-page main #reservation .form__inner .form__frame .reservation__index-label {
+  width: 45%;
+  height: 41px;
+  text-align: center;
+  line-height: 41px;
+  position: absolute;
+  top: 0;
+  left: 20px;
+}
+.form-page main #reservation .form__inner .form__frame .contact__index-label {
+  width: 45%;
+  height: 41px;
+  text-align: center;
+  line-height: 41px;
+  position: absolute;
+  top: 0;
+  right: 20px;
+}
+.form-page main #reservation .form__inner .form__frame .index-label-bold {
+  font-weight: bold;
+}
+.form-page main #reservation .form__inner .form__text {
+  position: absolute;
+  top: 33px;
+  left: 0;
+  width: 100%;
+  padding: 20px 40px;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation {
+  width: 100%;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_serviceTitle {
+  border: none;
+  padding: 5px 0 5px 10px;
+  font-size: 10px !important;
+  text-align: left;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation .selectable_service_slot {
+  background-color: #F5F0E9;
+  padding: 5px 10px;
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation .selectable_service_slot:hover {
+  background-color: rgba(216, 167, 177, 0.5);
+}
+.form-page main #reservation .form__inner .form__text .form__reservation .selectable_service_slot .selected_element {
+  border-left: 10px solid #BFA46F;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_servicePage .list .selectable_service_slot {
+  display: flex;
+  justify-content: space-between;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_serviceDetails .title {
+  text-align: left;
+  padding: 5px 10px;
+  font-size: 8px !important;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_serviceDetails .list .row {
+  padding: 15px 10px;
+  border: none;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_serviceDetails .list .row .name {
+  display: none;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_serviceDetails .list .total_amount {
+  display: none;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_serviceDetails .list .select_date_button {
+  background-image: url(../img/liquidglass.png);
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_serviceDetails .list .select_date_button:hover {
+  background-image: url(../img/liquidglass_hover.png);
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_calendarPage {
+  width: 70%;
+  margin: 0 auto;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_calendarPage .return_button {
+  background-image: url(../img/liquidglass.png);
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_calendarPage .return_button:hover {
+  background-image: url(../img/liquidglass_hover.png);
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_calendarPage .calender .day_slot:hover {
+  background-color: rgba(216, 167, 177, 0.5) !important;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #selectedDate {
+  font-size: 12px !important;
+  border: none;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #daysListPanel {
+  background-color: #F5F0E9;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #daysListPanel .selectable_day_slot {
+  background-color: #F5F0E9;
+  padding: 5px 0 5px 5px;
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #daysListPanel .selectable_day_slot:hover {
+  background-color: rgba(216, 167, 177, 0.5);
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #daysListPanel .closed {
+  background-color: #E8E4DE;
+  color: #2E2F4F;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #scheduleMainPanel {
+  background-color: #F5F0E9;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #scheduleMainPanel .selectable_time_slot {
+  background-color: #F5F0E9;
+  padding: 5px 0 5px 5px;
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #scheduleMainPanel .selectable_time_slot:hover {
+  background-color: rgba(216, 167, 177, 0.5);
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage #scheduleMainPanel .closed {
+  background-color: #E8E4DE;
+  color: #2E2F4F;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage .return_button {
+  background-image: url(../img/liquidglass.png);
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_schedulePage .return_button:hover {
+  background-image: url(../img/liquidglass_hover.png);
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel .title_in_form {
+  padding: 5px 10px;
+  font-size: 10px !important;
+  text-align: left;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel .row {
+  padding: 5px 10px;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel .row .required::after {
+  display: none;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel .row input {
+  width: 45%;
+  height: 20px;
+  background-color: #fff;
+  border: 1px solid #BFA46F;
+  border-radius: 8px;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25), inset -1px -1px 3px rgba(0, 0, 0, 0.25);
+  padding: 0 10px;
+  margin-bottom: 16px;
+  font-family: "Montserrat";
+  color: #2E2F4F;
+  font-size: 0.7rem;
+  opacity: 0.5;
+  padding: 0 5px;
+  margin-bottom: 0;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel .error_empty_value {
+  background-color: #E8E4DE;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel #paymentPanel .bottomBarPanel {
+  text-align: right;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel #paymentPanel .bottomBarPanel .book_now_button {
+  width: 226px;
+  height: 25px;
+  background-image: url(../img/liquidglass.png);
+  font-size: 11.4px;
+  letter-spacing: 0.4em;
+  font-family: "Montserrat";
+  font-weight: 300;
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel #paymentPanel .bottomBarPanel .book_now_button:hover {
+  background-image: url(../img/liquidglass_hover.png);
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel #nextAndReturnPanel .return_form_button {
+  display: block;
+  width: 70px;
+  background-image: url(../img/liquidglass.png);
+  background-size: 100% 100%;
+  transition: all 0.5s ease;
+}
+.form-page main #reservation .form__inner .form__text .form__reservation #booking-package_inputFormPanel #nextAndReturnPanel .return_form_button:hover {
+  background-image: url(../img/liquidglass_hover.png);
+}
+.form-page footer {
+  position: fixed;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1100px) {
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item {
+    position: relative;
+    flex-direction: column;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__text {
+    margin-top: 150px;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__text {
+    left: 40%;
+    margin-top: 310px;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__text {
+    margin-top: 150px;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .private__photo {
+    position: absolute;
+    top: -80px;
+    left: 40%;
+    width: 70%;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70%;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .trend__photo {
+    position: absolute;
+    top: 30px;
+    left: 45%;
+    width: 70%;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .kids__item {
+    flex-direction: column;
+  }
+  body main .main__inner .main__content #gallery .gallery__inner {
+    margin-top: 50px;
+  }
+  body main .main__inner .main__content #menu .menu__inner {
+    flex-direction: column;
+    margin-top: 0px;
+  }
+  body main .main__inner .main__content #menu .menu__inner .accordion {
+    width: 100%;
+    padding: 30px 20px;
+  }
+  body main .main__inner .main__content #menu .menu__inner .accordion details summary .summary-flex .summary-frame {
+    height: 50px;
+  }
+  body main .main__inner .main__content #menu .menu__inner .accordion details summary .summary-flex .summary-frame__open {
+    height: 50px;
+  }
+}
+@media (max-width: 950px) {
+  body header {
+    overflow: visible;
+  }
+  body header .header__inner {
+    overflow: visible;
+  }
+  body header .header__inner .hamburger {
+    display: block;
+  }
+  body header .header__inner nav {
+    position: fixed;
+    top: 100px;
+    left: -300px;
+    width: 300px;
+    height: 100%;
+    padding-left: 13px;
+    transition: left 0.4s ease;
+    z-index: 100;
+  }
+  body header .header__inner nav ul {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    text-align: left;
+    padding-left: 3%;
+  }
+  body header .header__inner nav ul li {
+    padding-left: 0;
+    padding-bottom: 20px;
+  }
+  body header .header__inner nav ul li a {
+    display: inline-block;
+  }
+  body header .header__inner nav ul li a img {
+    display: none;
+  }
+  body header .header__inner nav ul .nav__item--responsive {
+    display: block;
+  }
+  body header .mask {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 50;
+  }
+  body.open header nav {
+    left: 0;
+  }
+  body.open header .header__inner .hamburger span:first-of-type {
+    top: 42%;
+    transform: rotate(45deg);
+  }
+  body.open header .header__inner .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  body.open header .header__inner .hamburger span:last-of-type {
+    top: -42%;
+    transform: rotate(-45deg);
+  }
+  body.open header .mask {
+    display: block;
+  }
+  body.open main .main__inner .liquidGlass-wrapper {
+    display: none;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item .kids__text {
+    left: 30%;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .owner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 200px;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text {
+    width: 100%;
+    padding-right: 20px;
+  }
+  body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__photo {
+    padding-right: 20px;
+  }
+  body main .scroll-wrapper-relative #scissor-icon {
+    top: -5% !important;
+    width: 35px !important;
+    height: 40px !important;
+  }
+}
+@media (max-width: 800px) {
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item {
+    display: none;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp {
+    position: relative;
+    display: block;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text .text-number {
+    padding-bottom: 20px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text h3 {
+    padding-bottom: 15px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__text {
+    margin-top: 180px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__text {
+    margin-top: 350px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__text .vertical {
+    top: 240px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__text .vertical::after {
+    width: 200px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo,
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__photo,
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo {
+    position: absolute;
+    width: 350px;
+    height: 250px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo {
+    top: -100px;
+    left: 50%;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo {
+    top: -80px;
+    left: 50%;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .kids__item-sp {
+    display: block;
+    flex-direction: row-reverse;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .kids__item-sp .kids__text {
+    position: relative;
+    top: 150px;
+    left: 40%;
+    margin-top: 110px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .kids__item-sp .kids__photo {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    height: 300px;
+    width: 450px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-dots {
+    left: 0;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-dots li {
+    margin: 0 15px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner .slide-items .slick-dots li button::before {
+    width: 40px;
+  }
+  html body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text {
+    flex-direction: column;
+  }
+  html body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-left {
+    width: 100%;
+    margin-bottom: 50px;
+  }
+  html body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text .salon-info__text-right {
+    width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  html {
+    font-size: 10px;
+  }
+  html body header {
+    height: 50px;
+  }
+  html body header .header__inner .hamburger {
+    margin: 15px 0;
+  }
+  html body main .main__inner {
+    padding: 60px 0 80px;
+  }
+  html body main .main__inner .main__content {
+    width: 99%;
+  }
+  html body main .main__inner .main__content #mainvisual {
+    height: calc(100vh - 200px);
+    margin-top: 0px;
+  }
+  html body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text {
+    top: 16%;
+    left: 15px;
+  }
+  html body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text .mainvisual__text-bold {
+    font-size: 1.25em;
+  }
+  html body main .main__inner .main__content #mainvisual .mainvisual__inner .mainvisual__frame .mainvisual__text .mainvisual__text-right {
+    font-size: 0.9em;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner {
+    padding-bottom: 50px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner h2 {
+    font-size: 14px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title::before {
+    height: 50px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title__desc {
+    font-size: 10px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title__desc::before {
+    width: 130px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner h2 .section-title__desc::after {
+    width: 130px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text {
+    font-size: 10px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text .vertical {
+    top: 146px;
+    font-size: 10px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text .vertical::after {
+    width: 125px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text .text-number {
+    padding-bottom: 15px;
+    font-size: 20px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .philosophy__text h3 {
+    padding-bottom: 15px;
+    flex-wrap: 11px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__text {
+    margin-top: 90px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__text {
+    margin-top: 0;
+    top: 150px;
+    left: 25%;
+    width: 280px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__text {
+    margin-top: 270px;
+    width: 100%;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__text .vertical {
+    top: 160px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__text .vertical::after {
+    width: 135px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .private__photo {
+    top: -85px;
+    width: 250px;
+    height: 180px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .kids__photo {
+    top: -30px;
+    left: 0;
+    width: 500px;
+    height: 200px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .philosophy__items .philosophy__item-sp .trend__photo {
+    top: -20px;
+    left: 50%;
+    width: 230px;
+    height: 180px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .owner {
+    margin-top: 150px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text {
+    display: none;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp {
+    display: block;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__text-padding {
+    font-size: 10px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__text-padding strong {
+    font-size: 12px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__text-sp .owner__text-padding strong .highlight {
+    font-size: 13px;
+  }
+  html body main .main__inner .main__content #philosophy .philosophy__inner .owner .owner__photo {
+    width: 200px;
+    height: 250px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner {
+    padding-bottom: 50px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner h2 {
+    font-size: 14px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner h2 .section-title::before {
+    height: 50px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner h2 .section-title__desc {
+    font-size: 10px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner h2 .section-title__desc::before {
+    width: 130px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner h2 .section-title__desc::after {
+    width: 130px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner h2 a {
+    top: -15px;
+    left: 120px;
+    width: 30px;
+  }
+  html body main .main__inner .main__content #gallery .gallery__inner .btn {
+    display: block !important;
+  }
+  html body main .main__inner .main__content #menu .menu__inner {
+    padding-bottom: 50px;
+  }
+  html body main .main__inner .main__content #menu .menu__inner h2 {
+    font-size: 14px;
+  }
+  html body main .main__inner .main__content #menu .menu__inner h2 .section-title::before {
+    height: 50px;
+  }
+  html body main .main__inner .main__content #menu .menu__inner h2 .section-title__desc {
+    font-size: 10px;
+  }
+  html body main .main__inner .main__content #menu .menu__inner h2 .section-title__desc::before {
+    width: 130px;
+  }
+  html body main .main__inner .main__content #menu .menu__inner h2 .section-title__desc::after {
+    width: 130px;
+  }
+  html body main .main__inner .main__content #menu .menu__inner .accordion details {
+    margin-bottom: 10px;
+  }
+  html body main .main__inner .main__content #menu .menu__inner .accordion details .accordion__content {
+    font-size: 9px;
+  }
+  html body main .main__inner .main__content #salon-info .salon-info__inner {
+    padding-bottom: 50px;
+  }
+  html body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text-left .italic-text {
+    font-size: 8px;
+  }
+  html body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text-right dl .text-pc {
+    display: none;
+  }
+  html body main .main__inner .main__content #salon-info .salon-info__inner .salon-info__text-right dl .text-sp {
+    display: block !important;
+  }
+  html body main .main__inner .scroll-wrapper-relative {
+    width: 1%;
+    padding-right: 1%;
+  }
+  html body main .main__inner .scroll-wrapper-relative #scroll-bar-wrapper {
+    margin-top: calc(100vh - 140px);
+  }
+  html body main .main__inner .scroll-wrapper-relative #scissor-icon {
+    top: -3%;
+    width: 25px;
+    height: 20px;
+  }
+  html body main .main__inner aside {
+    display: none;
+  }
+  html body main .main__inner .liquidGlass-wrapper {
+    display: block;
+  }
+  html body footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+  }
+  .form-page main {
+    padding: 0;
+  }
+  .form-page main #contact {
+    padding: 0;
+  }
+  .form-page main #contact .form__inner .form__frame {
+    font-size: 11px;
+  }
+  .form-page main #contact .form__inner .form__frame img {
+    height: 500px;
+  }
+  .form-page main #contact .form__inner .form__frame .reservation__index-label {
+    width: 45%;
+  }
+  .form-page main #contact .form__inner .form__frame .contact__index-label {
+    width: 45%;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 {
+    font-size: 10px;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__personal .input__box p span .form__input {
+    width: 97%;
+    font-size: 0.9em;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__personal .input__box p .wpcf7-not-valid-tip {
+    top: -18px;
+    font-size: 7px;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__notes textarea {
+    font-size: 0.9em;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .form__notes .wpcf7-not-valid-tip {
+    font-size: 7px;
+    top: -95px;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p {
+    text-align: center;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper p .submit_btn .liquidglass_hover {
+    top: 10px;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .btn__wrapper .btn-text {
+    top: 13px;
+    left: -5px;
+    font-size: 10px;
+  }
+  .form-page main #contact .form__inner .cf7-wrapper .wpcf7 .wpcf7-form .wpcf7-response-output {
+    font-size: 7px;
+    top: -55px;
+    padding-right: 50px;
+  }
+  .form-page main #reservation {
+    padding: 0;
+  }
+  .form-page main #reservation .form__inner .form__frame {
+    font-size: 11px;
+  }
+  .form-page main #reservation .form__inner #booking-package_calendarPage {
+    width: 100% !important;
+  }
+  .form-page main #reservation .form__inner #booking-package_inputFormPanel .row input {
+    width: 100% !important;
+    font-size: 0.9em !important;
+  }
+  .form-page main #reservation .form__inner #booking-package_inputFormPanel #paymentPanel .bottomBarPanel {
+    text-align: center;
+  }
+  .form-page main #reservation .form__inner #booking-package_inputFormPanel #paymentPanel .bottomBarPanel .book_now_button {
+    display: block;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 480px) {
+  .form-page main #reservation .form__inner .form__frame {
+    height: 630px;
+  }
+  .form-page main #reservation .form__inner .form__frame .responsive__frame {
+    display: none;
+  }
+  .form-page main #reservation .form__inner .form__frame .reservation__frame {
+    display: block;
+    height: 630px;
+  }
+  .form-page main #reservation .form__inner .form__text #booking-package_servicePage .list .selectable_service_slot {
+    display: flex;
+    justify-content: space-between;
+  }
+  .form-page main #reservation .form__inner .form__text #booking-package_serviceDetails .title {
+    padding-top: 30px !important;
+  }
+  .form-page main #reservation .form__inner .form__text #booking-package_serviceDetails .list .select_date_button {
+    display: block;
+    width: 225px;
+    margin: 0 auto;
+  }
+}/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,211 @@
+@use 'variables' as *;  
+
+
+@mixin container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+@mixin header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+@mixin mainvisual-inner {
+    max-width: 1120px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+@mixin section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 0;
+}
+
+@mixin hamburger-line {
+    display: block;
+    height: 2px;
+    width: 25px;
+    background-color: $font-color;
+}
+
+@mixin nav-font {
+    font-weight: 300;
+    letter-spacing: 0.45em;
+    line-height: 1.25;
+}
+
+@mixin nav-list-ruby-font {
+    font-size: 0.715em;
+    letter-spacing: 0;
+}
+
+@mixin img-overlay {
+    content: "";
+    top: 0%;           // 好きな位置に調整
+    left: 0%;
+    width: 100%;         // 枠内に収まる幅
+    height: 100%; 
+    background-color: rgba(255,255,255,0.3);
+}
+
+@mixin img-shadow {
+    content: "";
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: 2px solid $border-color;
+    box-shadow: inset 4px 4px 10px $box-inner-shadow,
+                inset -4px -4px 10px $box-inner-shadow;
+}
+
+@mixin title {
+    margin-left: 36px;
+    margin-bottom: 50px;
+
+    font-family: $font_en;
+    font-size: 1.313rem;
+    font-weight: normal;
+    letter-spacing: 0.235em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.25);
+}
+
+@mixin title-border {
+    content: "";
+    top: 3px;
+    left: -16px;
+    height: 65px;
+    width: 1.5px;
+    background-color: $font-color;
+    box-shadow: 1px 1px 3px rgba(0,0,0,.25);
+}
+
+@mixin title-desc {
+    display: block;
+    font-size: 1rem;
+    line-height: 1px;
+    letter-spacing: 0.11em;
+}
+
+@mixin title-desc-border {
+    content: "";
+    top: 22.5px;
+    left: -34.5px;
+    height: 1.5px;
+    width: 180px;
+    background-color: $font-color;
+    text-shadow: 1px 1px 3px rgba(0,0,0,.25);
+}
+
+@mixin title-desc-accent-border {
+    content: "";
+    top: 14px;
+    left: -25px;
+    height: 1.5px;
+    width: 180px;
+    background-color: $accent-color;
+    text-shadow: 1px 1px 3px rgba(0,0,0,.25);
+    
+}
+
+@mixin vertical-border {
+    content: "";
+    top: 23px;
+    left: 0px;
+    height: 1.5px;
+    width: 185px;
+    background-color: $font-color;
+    box-shadow: 1px 1px 3px rgba(0,0,0,.25);
+}
+
+
+
+
+// contact , reservation
+
+@mixin contact-inner {
+    max-width: 640px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+@mixin index-label {
+    width: 45%;
+    height: 41px;
+    text-align: center;
+    line-height: 41px;
+}
+
+@mixin form-input-style {
+    width: 45%;
+    height: 20px;
+    background-color: #fff;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25),
+                inset -1px -1px 3px rgba(0, 0, 0, 0.25);
+
+    padding: 0 10px;            
+    margin-bottom: 16px;
+
+    font-family: "Montserrat";
+    color: $font-color;
+    font-size: 0.7rem;
+    opacity: 0.5;
+}
+
+@mixin form-label {
+    padding: 0 0 8px 10px;
+    font-weight: 400;
+}
+
+@mixin form-arrow {
+    position: absolute;
+    top:0;
+    left: 82%;
+    cursor: pointer;
+}
+
+@mixin form-dropdown {
+    width: 95%;
+    max-height: 200px; // 高さ上限
+    overflow-y: auto;   // 高さを超えたらスクロール
+    
+    background-color: #fff;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+
+    padding: 0 10px ;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25),
+            inset -1px -1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+
+// responsive
+@mixin title-sp {
+    font-size: 14px;
+}
+
+@mixin title-border-sp {
+    height: 50px;
+}
+
+@mixin title-desc-sp {
+    font-size: 10px;
+}
+
+@mixin title-desc-border-sp {
+    width: 130px;
+}
+
+@mixin title-desc-accent-border-sp {
+    width: 130px;
+}
+@mixin vertical-border-sp {
+    width: 125px;
+}

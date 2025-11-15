@@ -1,0 +1,859 @@
+@use 'base' as *;       
+@use 'mixins' as *;     
+@use 'variables' as *;  
+
+@media (max-width: 1100px) {
+    body {
+        main {
+            .main__inner {
+                .main__content {
+                    #philosophy {
+                        .philosophy__inner {
+                            .philosophy__items {
+                                .philosophy__item {
+                                    position: relative;
+                                    flex-direction: column;
+            
+                                    .private__text {
+                                        margin-top: 150px;
+                                    }
+    
+                                    .kids__text {
+                                        left: 40%;
+                                        margin-top: 310px;
+                                    }
+    
+                                    .trend__text {
+                                        margin-top: 150px;
+                                    }
+            
+                                    .private__photo {
+                                        position: absolute ;
+                                        top: -80px;
+                                        left: 40%;
+                                        width: 70%;
+                                    }
+    
+                                    .kids__photo {
+                                        position: absolute;
+                                        top: 0;
+                                        left: 0;
+                                        width: 70%;
+                                    }
+    
+                                    .trend__photo {
+                                        position: absolute;
+                                        top: 30px;
+                                        left: 45%;
+                                        width: 70%;
+                                    }
+                                }
+                                
+                                .kids__item {
+                                    flex-direction: column;
+                                }
+                            }
+                        }
+                    }
+    
+                    #gallery {
+                        .gallery__inner {
+                            margin-top: 50px;
+                        }
+                    }
+    
+                    #menu {
+                        .menu__inner {
+                            flex-direction: column;
+                            margin-top: 0px;
+    
+                            .accordion {
+                                width: 100%;
+                                padding: 30px 20px;
+    
+                                details {
+                                    summary {
+                                        .summary-flex {
+                                            .summary-frame {
+                                                height: 50px;
+                                            }
+    
+                                            .summary-frame__open {
+                                                height: 50px;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 950px) {
+    body {
+        header {
+            overflow: visible;
+
+            .header__inner {
+                overflow: visible;
+
+                .hamburger {
+                    display: block;
+                }
+
+                nav {
+                    position: fixed;
+                    top: 100px;
+                    left: -300px; // 初期は左に隠す
+                    width: 300px;
+                    height: 100%;
+                    padding-left: 13px;
+                    transition: left 0.4s ease;
+                    z-index: 100;
+    
+                    ul {
+                        flex-direction: column;
+                        justify-content: flex-start;
+                        align-items: stretch;
+                        text-align: left;
+                        padding-left: 3%;
+    
+                        li {
+                            padding-left: 0;
+                            padding-bottom: 20px;
+                            
+                            a {
+                                display: inline-block;
+
+                                img {
+                                    display: none;
+                                }
+                            }
+
+                        }
+                        
+                        .nav__item--responsive {
+                            display: block;
+                        }
+                    }
+                }
+            }
+
+            .mask {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 50;
+            }
+
+        }
+
+        &.open {
+            header {
+                nav {
+                    left: 0; // 左からスライドイン
+                }
+
+                .header__inner {
+                    .hamburger {
+                        span {
+                            &:first-of-type {
+                                top: 42%; 
+                                transform: rotate(45deg);
+                            }
+
+                            &:nth-child(2) {
+                                opacity: 0;
+                            }
+                            &:last-of-type {
+                                top: -42%; 
+                                transform: rotate(-45deg);
+                            }
+                        }
+                    }
+                }
+
+                .mask {
+                    display: block;
+                }
+            }
+
+            main {
+                .main__inner {
+                    .liquidGlass-wrapper {
+                        display: none;
+                    }
+                    
+                }
+            }
+        }
+
+        main {
+            .main__inner {
+                .main__content {
+                    #philosophy {
+                        .philosophy__inner {
+                            .philosophy__items {
+                                .philosophy__item {
+                                    .kids__text {
+                                        left: 30%;
+                                    }
+                                }
+                            }
+
+                            .owner {
+                                display: flex;
+                                flex-direction: column ;
+                                align-items: flex-end;
+                                margin-top: 200px;
+                                
+                
+                                .owner__text {
+                                    width: 100%;
+                                    padding-right: 20px;
+                                }
+    
+                                .owner__photo {
+                                    padding-right: 20px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .scroll-wrapper-relative {
+
+                #scissor-icon {
+                    top: -5% !important;
+                    width: 35px !important;
+                    height: 40px !important;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 800px) {
+    html {
+        body {
+            main {
+                .main__inner {
+                    .main__content {
+                        #philosophy {
+                            .philosophy__inner {
+
+                                .philosophy__items {
+                                    .philosophy__item {
+                                        display: none;
+                                    }
+                                    
+                                    .philosophy__item-sp {
+                                        position: relative;
+                                        display: block;
+
+                                        .philosophy__text {
+                                            .text-number {
+                                                padding-bottom: 20px;
+                                            }
+
+                                            h3 {
+                                                padding-bottom: 15px;
+                                            }
+                                        }
+
+                                        .private__text {
+                                            margin-top: 180px;
+                                        }
+
+                                        .trend__text {
+                                            margin-top: 350px;
+
+                                            .vertical {
+                                                top: 240px;
+
+                                                &::after {
+                                                    width: 200px;
+                                                }
+                                            }
+                                        }
+
+                                        .private__photo,
+                                        .kids__photo,
+                                        .trend__photo {
+                                            position: absolute;
+                                            width: 350px;
+                                            height: 250px;
+                                        }
+
+                                        .private__photo {
+                                            top: -100px;
+                                            left: 50%;
+                                        }
+
+                                        .trend__photo {
+                                            top: -80px;
+                                            left: 50%;
+                                        }
+                                    }
+
+                                    .kids__item-sp {
+                                        display: block;
+                                        flex-direction: row-reverse;
+
+                                        .kids__text {
+                                            position: relative;
+                                            top: 150px;
+                                            left: 40%;
+                                            margin-top: 110px;
+                                        }
+
+                                        .kids__photo {
+                                            position: absolute;
+                                            top: -100px;
+                                            left: 20px;
+                                            height: 300px;
+                                            width: 450px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+    
+                        #gallery {
+                            .gallery__inner {
+                                .slide-items {
+                                    .slick-dots {
+                                        left: 0;
+    
+                                        li {
+                                            margin: 0 15px;
+    
+                                            button {
+                                                &::before {
+                                                    width: 40px;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+        
+                        #salon-info {
+                            .salon-info__inner {
+                                .salon-info__text {
+                                    flex-direction: column;
+                                    
+                                    .salon-info__text-left{
+                                        width: 100%;
+                                        margin-bottom: 50px;
+                                    }
+                                    
+                                    .salon-info__text-right {
+                                        width: 100%;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 650px) {
+    html {
+        font-size: 10px;
+        body {
+    
+            header {
+                height: 50px;
+                .header__inner {
+                    .hamburger {
+                        margin: 15px 0;
+                    }
+                }
+                
+            }
+            
+            main {
+                .main__inner {
+                    padding: 60px 0 80px;
+
+                    .main__content {
+                        width: 99%;
+
+                        #mainvisual {
+                            height: calc(100vh - 200px);
+                            margin-top: 0px;
+
+                            .mainvisual__inner {
+                                .mainvisual__frame {
+                                    .mainvisual__text {
+                                        top: 16%;
+                                        left: 15px;
+    
+                                        .mainvisual__text-bold {
+                                            font-size: 1.25em;
+                                        }
+        
+                                        .mainvisual__text-right {
+                                            font-size: 0.9em;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+        
+                        #philosophy {
+                            .philosophy__inner {
+                                padding-bottom: 50px;
+                                h2 {
+                                    @include title-sp;
+    
+                                    .section-title {
+    
+                                        &::before {
+                                            @include title-border-sp;
+                                        }
+                                    }
+    
+                                    .section-title__desc {
+                                        @include title-desc-sp;
+    
+                                        &::before {
+                                            @include title-desc-border-sp;
+                                        }
+    
+                                        &::after {
+                                            @include title-desc-accent-border-sp;
+                                        }
+                                    }
+                                }
+    
+                                .philosophy__items {
+                                    .philosophy__item-sp {
+                                        .philosophy__text {
+                                            font-size: 10px;
+    
+                                            .vertical {
+                                                top: 146px;
+                                                font-size: 10px;
+    
+                                                &::after {
+                                                    @include vertical-border-sp; 
+                                                }
+                                            }
+    
+                                            .text-number {
+                                                padding-bottom: 15px;
+                                                font-size: 20px;
+                                            }
+    
+                                            h3 {
+                                                padding-bottom: 15px;
+                                                flex-wrap: 11px;
+                                            }
+                                        }
+    
+                                        .private__text {
+                                            margin-top: 90px;
+                                        }
+    
+                                        .kids__text {
+                                            margin-top: 0;
+                                            top: 150px;
+                                            left: 25%;
+                                            width: 280px;
+                                        }
+    
+                                        .trend__text {
+                                            margin-top: 270px;
+                                            width: 100%;
+
+                                            .vertical {
+                                                top: 160px;
+
+                                                &::after {
+                                                    width: 135px;
+                                                }
+                                            }
+                                        }
+        
+                                        .private__photo {
+                                            top: -85px;
+                                            width: 250px;
+                                            height: 180px;
+                                        }
+    
+                                        .kids__photo {
+                                            top: -30px;
+                                            left: 0;
+                                            width: 500px;
+                                            height: 200px;
+                                        }
+    
+                                        .trend__photo {
+                                            top: -20px;
+                                            left: 50%;
+                                            width: 230px;
+                                            height: 180px;
+                                        }
+                                    }
+                                }
+    
+                                .owner {
+                                    margin-top: 150px;
+    
+                                    .owner__text {
+                                        display: none;
+                                    }
+
+                                    .owner__text-sp {
+                                        display: block;
+
+                                        .owner__text-padding {
+                                            font-size: 10px;
+    
+                                            strong {
+                                                font-size: 12px;
+    
+                                                .highlight {
+                                                    font-size: 13px;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    
+                                    .owner__photo {
+                                        width: 200px;
+                                        height: 250px;
+                                    }
+                                }
+                            }
+                        }
+    
+                        #gallery {
+                            .gallery__inner {
+                                padding-bottom: 50px;
+                                h2 {
+                                    @include title-sp;
+    
+                                    .section-title {
+    
+                                        &::before {
+                                            @include title-border-sp;
+                                        }
+                                    }
+    
+                                    .section-title__desc {
+                                        @include title-desc-sp;
+    
+                                        &::before {
+                                            @include title-desc-border-sp;
+                                        }
+    
+                                        &::after {
+                                            @include title-desc-accent-border-sp;
+                                        }
+                                    }
+
+                                    a {
+                                        top: -15px;
+                                        left: 120px;
+                                        width: 30px;
+                                    }
+                                }
+
+                                .btn {
+                                    display: block !important;
+                                }
+                            }
+                        }
+    
+                        #menu {
+                            .menu__inner {
+                                padding-bottom: 50px;
+                                h2 {
+                                    @include title-sp;
+    
+                                    .section-title {
+    
+                                        &::before {
+                                            @include title-border-sp;
+                                        }
+                                    }
+    
+                                    .section-title__desc {
+                                        @include title-desc-sp;
+    
+                                        &::before {
+                                            @include title-desc-border-sp;
+                                        }
+    
+                                        &::after {
+                                            @include title-desc-accent-border-sp;
+                                        }
+                                    }
+                                }
+    
+                                .accordion {
+                                    details {
+                                        margin-bottom: 10px;
+                                        .accordion__content  {
+                                            font-size: 9px;
+    
+                                            // .accordion__menu,
+                                            // .accordion__price{ 
+                                            // }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        #salon-info {
+                            .salon-info__inner {
+                                padding-bottom: 50px;
+                                
+                                .salon-info__text-left {
+                                    .italic-text {
+                                        font-size: 8px;
+                                    }
+                                }
+    
+                                .salon-info__text-right {
+                                    dl {
+                                        .text-pc {
+                                            display: none;
+                                        }
+    
+                                        .text-sp {
+                                            display: block !important;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .scroll-wrapper-relative {
+                        width: 1%;
+                        padding-right: 1%;
+
+                        #scroll-bar-wrapper {
+                            margin-top: calc(100vh - 140px);
+                        }
+
+                        #scissor-icon {
+                            top: -3%;
+                            width: 25px;
+                            height: 20px;
+                        }
+                    }
+
+                    aside {
+                        display: none;
+                    }
+
+                    .liquidGlass-wrapper {
+                        display: block;
+                        
+                    }
+                }
+            }
+
+            footer {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 120;
+            }
+        }
+    }
+
+    .form-page {
+        main {
+            padding: 0;
+
+            #contact {
+                padding: 0;
+                .form__inner {
+                    .form__frame {
+                        font-size: 11px;
+
+                        img {
+                            height: 500px;
+                        }
+
+                        .reservation__index-label {
+                            width: 45%;
+                        }
+
+                        .contact__index-label {
+                            width: 45%;
+                        }
+                    }
+
+                    .cf7-wrapper {
+                        .wpcf7 {
+                            font-size: 10px;
+                            .wpcf7-form {
+
+                                .form__personal {
+                                    .input__box {
+                                        p {
+                                            span {
+                                                .form__input {
+                                                    width: 97%;
+                                                    font-size: 0.9em;
+                                                }
+                                            }
+
+                                            .wpcf7-not-valid-tip {
+                                                top: -18px;
+                                                font-size: 7px;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .form__notes {
+                                    textarea {
+                                        font-size: 0.9em;
+                                    }
+
+                                    .wpcf7-not-valid-tip {
+                                        font-size: 7px;
+                                        top: -95px;
+                                    }
+                                }
+
+                                .btn__wrapper {
+                                    p {
+                                        text-align: center;
+                                        .submit_btn {
+                                            .liquidglass_hover {
+                                                top: 10px;
+                                            }
+                                        }
+                                    }
+
+                                    .btn-text {
+                                        top: 13px;
+                                        left: -5px;
+                                        font-size: 10px;
+                                    }
+                                }
+
+                                .wpcf7-response-output {
+                                    font-size: 7px;
+                                    top: -55px;
+                                    padding-right: 50px;
+                                }
+                            }
+                        }
+
+
+                    }
+                }
+            }
+
+            #reservation {
+                padding: 0;
+
+                .form__inner {
+                    .form__frame {
+                        font-size: 11px;
+                    }
+
+                    #booking-package_calendarPage {
+                        width: 100% !important;
+                    }
+
+                    #booking-package_inputFormPanel {
+                        .row {   
+                            input {
+                                width: 100% !important;
+                                font-size: 0.9em !important;
+                            }
+                        }
+
+                        #paymentPanel {
+                            .bottomBarPanel {
+                                text-align: center; 
+
+                                .book_now_button  {
+                                    display: block;
+                                    margin: 0 auto;
+                                }
+                            }
+                        }
+                    }
+
+                }
+
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .form-page {
+        main {
+            #reservation {
+                .form__inner {
+                    .form__frame {
+                        height: 630px;
+
+                        .responsive__frame {
+                            display: none;
+                        }
+
+                        .reservation__frame {
+                            display: block;
+                            height: 630px;
+                        }
+                    }
+
+                    .form__text {
+                        #booking-package_servicePage {
+                            .list {
+                                .selectable_service_slot {
+                                    display: flex;
+                                    justify-content: space-between;
+                                }
+                            }
+                        }
+
+                        #booking-package_serviceDetails {
+
+                            .title {
+                                padding-top: 30px !important;
+                            }
+                            
+                            .list {
+                                .select_date_button {
+                                    display: block;
+                                    width: 225px;
+                                    margin: 0 auto;
+                                }
+                            }
+                        }   
+                    }
+                }
+            }
+        }
+    }
+}
